@@ -10,7 +10,7 @@ sink(con, append = TRUE)
 list.of.packages <- c("BiocManager")
 new.packages <- list.of.packages[!(list.of.packages %in% installed.packages()[,"Package"])]
 if(length(new.packages)) install.packages(new.packages, repos='http://cran.us.r-project.org');
-to_install <- c("DESeq2", "GenomeInfoDbData", "ggplot2", "stringr", "apeglm", "pheatmap", "ggrepel", "ape")
+to_install <- c("DESeq2", "GenomeInfoDbData", "ggplot2", "stringr", "ashr", "pheatmap", "ggrepel", "ape")
 new.packages <- to_install[!(to_install %in% installed.packages()[,"Package"])]
 for (package in new.packages){
   BiocManager::install(package);
@@ -353,16 +353,10 @@ for (i in 1:length(comparisons)){ #Loop through comparisons
 flog.info("Run DESeq2")
 dds <- DESeq(dds) #Run DESeq2
 
-# Fix for a bug in DESeq2
-dds_shrink <- dds
-dds_shrink <- if ("replaceCounts" %in% assayNames(dds_shrink)){
-  counts(dds_shrink) <- counts(dds, replaced = TRUE)
-}
-
 # Get results with and without lfc threshold filters
 flog.info("Add lfc shrinkage and threshold")
-res <- lfcShrink(dds_shrink, coef=coefs[i], type="apeglm") #Get results applying log2FC shrinkage
-res_subset <- lfcShrink(dds_shrink, coef=coefs[i], type="apeglm", lfcThreshold = 1) #Get results applying log2FC shrinkage and |log2FC| > 1
+res <- lfcShrink(dds, coef=coefs[i], type="ashr") #Get results applying log2FC shrinkage
+res_subset <- lfcShrink(dds, coef=coefs[i], type="ashr", lfcThreshold = 1) #Get results applying log2FC shrinkage and |log2FC| > 1
 summary(res); #Print a summary of the results
 summary(res_subset); #Print a summary of the filtered results
 
