@@ -353,10 +353,16 @@ for (i in 1:length(comparisons)){ #Loop through comparisons
 flog.info("Run DESeq2")
 dds <- DESeq(dds) #Run DESeq2
 
+# Fix for a bug in DESeq2
+dds_shrink <- dds
+dds_shrink <- if ("replaceCounts" %in% assayNames(dds_shrink)){
+  counts(dds_shrink) <- counts(dds, replaced = TRUE)
+}
+
 # Get results with and without lfc threshold filters
 flog.info("Add lfc shrinkage and threshold")
-res <- lfcShrink(dds, coef=coefs[i], type="apeglm") #Get results applying log2FC shrinkage
-res_subset <- lfcShrink(dds, coef=coefs[i], type="apeglm", lfcThreshold = 1) #Get results applying log2FC shrinkage and |log2FC| > 1
+res <- lfcShrink(dds_shrink, coef=coefs[i], type="apeglm") #Get results applying log2FC shrinkage
+res_subset <- lfcShrink(dds_shrink, coef=coefs[i], type="apeglm", lfcThreshold = 1) #Get results applying log2FC shrinkage and |log2FC| > 1
 summary(res); #Print a summary of the results
 summary(res_subset); #Print a summary of the filtered results
 
