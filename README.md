@@ -16,6 +16,23 @@ The pipeline consists of the following scripts:
   The pipeline provides different genome assemblies: first, assemblies produced after computing circular consensus (CCS) on the raw subreads; then, assemblies produced simply by running Flye on the subreads, and last, the combination of the Flye subread assemblies and the assemblies provided directly from the National Genomics Infrastructure (NGI).
 
 <details>
+  <summary><h4>Align the reads back to the reference genome</h4></summary>
+  
+  - 01d-reads2bam.sh:
+     - Function: Align the reads back to the reference genome of H3B1-04J.
+     - Depends on: Availability of subreads.
+     - Workspace: pixi_genome
+     - Environment: genome-analysis
+   
+  - 02d-samtools_depth.py:
+     - Function: Plot the sequencing depth along the reference genome.
+     - Depends on: Script 01c.
+     - Workspace: pixi_genome
+     - Environment: genome-analysis
+
+</details>
+
+<details>
   <summary><h4>CCS assemblies</h4></summary>
   
   - 01c-run_CCS.sh:
