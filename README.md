@@ -20,6 +20,8 @@ Pipeline to process the sequencing reads and assemblies of colonies 01-02 (mucoi
 
 ### Pipeline information
 
+![Rulegraph of the genome_resequencing pipelines](genome_resequencing/rulegraph.pdf)
+
 The pipeline consists of the following scripts:
 
 <details>
