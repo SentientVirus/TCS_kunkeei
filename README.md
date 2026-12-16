@@ -13,6 +13,11 @@ The pipeline consists of the following scripts:
 <details>
   <summary><h3>genome_resequencing</h3></summary>
 
+  The pipeline provides different genome assemblies: first, assemblies produced after computing circular consensus (CCS) on the raw subreads; then, assemblies produced simply by running Flye on the subreads, and last, the combination of the Flye subread assemblies and the assemblies provided directly from the National Genomics Infrastructure (NGI).
+
+<details>
+  <summary><h4>CCS assemblies</h4></summary>
+  
   - 01c-run_CCS.sh:
      - Function: Run a circular consensus (CCS) on the raw sequencing subreads (BAM format).
      - Depends on: Availability of subreads.
@@ -44,7 +49,41 @@ The pipeline consists of the following scripts:
      - Environment: default
    
   <sup>*</sup>Note that script 03c is a quality control step, which means that all the other steps can run without it.
+</details>
 
+<details>
+  <summary><h4>Flye subread assemblies</h4></summary>
+
+  - 01a04c-Flye_assembly.sh:
+     - Function: Perform a Flye assembly directly on the subreads.
+     - Depends on: Availability of the subreads.
+     - Workspace: pixi_assembly
+     - Environment: default
+   
+  - 02a05c-filter_contigs.py:
+     - Function: Filter out contigs with low coverage, which are unlikely to be true genomic elements.
+     - Depends on: Script 01a04c.
+     - Workspace: pixi_genome
+     - Environment: default
+   
+  - 03ab-circularize.sh:
+    - Function: Set the origin of replication to the dnaA gene, according to previous studies (Tamarit et al., [2015](https://doi.org/10.1093/gbe/evv079))
+    - Depends on: Scripts 01a04c, 02a05c.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+
+</details>
+
+<details>
+  <summary><h4>NGI assemblies</h4></summary>
+  
+  - 02b-reverse_complement.py:
+     - Function: Reverse the strand of the genome of isolate 10.
+     - Depends on: Availability of the HGAP3 assemblies from NGI.
+     - Workspace: pixi_genome
+     - Environment: default
+
+</details>
 </details>
 
 ## Transcriptomics
