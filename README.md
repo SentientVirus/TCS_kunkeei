@@ -23,7 +23,7 @@ Pipeline to process the sequencing reads and assemblies of colonies 01-02 (mucoi
 The pipeline is summarized by a [rulegraph](genome_resequencing/rulegraph.pdf), and consists of the following scripts:
 
 <details>
-  <summary><h3>genome_resequencing</h3></summary>
+  <summary><h3>Pipeline: genome_resequencing</h3></summary>
 
   The pipeline provides different genome assemblies: first, assemblies produced after computing circular consensus (CCS) on the raw subreads; then, assemblies produced simply by running Flye on the subreads, and last, the combination of the Flye subread assemblies and the assemblies provided directly from the National Genomics Infrastructure (NGI).
 
@@ -268,3 +268,47 @@ The pipeline is summarized by a [rulegraph](genome_resequencing/rulegraph.pdf), 
 ## Analysis of adhesins and of the two component system (TCS)
 
 ## Homolog searches
+
+Pipeline to search for homologs of the response regulator that is mutated in mucoid phenotypes, and of the histidine kinase that is likely part of the same two-component system. The pipeline is summarized in a [rulegraph](blast_searches/rulegraph.pdf).
+
+In this pipeline, all the scripts are run in the same environment:
+
+- Pixi workspace: pixi_phylo
+- Pixi environment: default
+- Conda environment: pixi_phylo/default.yml
+
+<details>
+  <summary><h3>Pipeline: blast_searches</h3></summary>
+
+  - 01-merge_blastp_info.py:
+    - Function: Merge BLASTp outputs (hits and descriptions) into a single file.
+    - Depends on: Two files from BLAST, one with alignment hits and another from hit descriptions.
+    - Snakemake rule: parse_blastp
+
+  - 02-get_faa.py:
+    - Function: Save protein homologs to a FASTA file.
+    - Depends on: Script 01 (to select the accessions).
+    - Snakemake rule: get_faa
+
+   - 03-align_seqs.py:
+    - Function: Align all the homolog sequences with MAFFT L-INS-i.
+    - Depends on: Scripts 01-02
+    - Snakemake rule: align_seqs
+
+   - 04-run_iqtree.py:
+    - Function: Run IQtree of the alignments to create phylogenetic trees.
+    - Depends on: Scripts 01-03
+    - Snakemake rule: run_IQtree
+
+   - 05-ete4_plot.py:
+    - Function: Plot the phylogenetic trees with ete4, adding information on the percentage of identity between genes.
+    - Depends on: Two files from BLAST, one with alignment hits and another from hit descriptions.
+    - Snakemake rule: gparse_blastp
+
+   - aln_ident.py:
+    - Function: Script to calculate the percentages of identity between the response regulator and its homologs and the transcription factor and its homologs.
+    - Depends on: Selection of reference homologs.
+    - Snakemake rule: None, the script is independent from the pipeline.
+
+
+</details>
