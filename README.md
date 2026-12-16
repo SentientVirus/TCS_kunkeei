@@ -72,6 +72,12 @@ The pipeline consists of the following scripts:
     - Workspace: pixi_genome
     - Environment: genome-analysis
 
+- 04ab-pgvmauve.py:
+    - Function: Comparison of the genomes between isolates and with a reference.
+    - Depends on: Scripts 01a04c, 02a05c, 03ab.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+
 </details>
 
 <details>
@@ -82,6 +88,18 @@ The pipeline consists of the following scripts:
      - Depends on: Availability of the HGAP3 assemblies from NGI.
      - Workspace: pixi_genome
      - Environment: default
+   
+  - 03ab-circularize.sh:
+    - Function: Set the origin of replication to the dnaA gene, according to previous studies (Tamarit et al., [2015](https://doi.org/10.1093/gbe/evv079))
+    - Depends on: Script 02b.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+   
+- 04ab-pgvmauve.py:
+    - Function: Comparison of the genomes between isolates and with a reference.
+    - Depends on: Scripts 01a04c, 02a05c, 03ab.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
 
 </details>
 </details>
