@@ -9,7 +9,6 @@ rule all:
         read_QC = expand("results/QC/CCS/fastplong/{isolate}_fastplong.html", isolate = ["01", "02", "09", "10"]),
         CCS_assembly = expand("assemblies/Flye/CCS/{isolate}/assembly_filtered.fasta", isolate = ["01", "02", "09", "10"]),
         blast = "results/blast/differences.tab",
-        phase_finder = "results/PhaseFinder/H3B1-04J_genomic.tab",
         pgvmauve = "results/pmauve/Flye/result.png",
         pgmauve_NGI = "results/pmauve/NGI/result.png",
         pgamuve_combined = "results/pmauve/combined/result.png",
@@ -356,33 +355,6 @@ rule get_differences:
     log: "logs/08ab03f-get_differences.log"
     conda: "pixi_genome/genome_analysis.yml"
     script: "code/08ab03f-parse_blast.py"
-
-
-##Change FASTA line length from 60 nts to 80 nts
-rule reformat_fna:
-    output:
-        expand("assemblies/combined/{i}_80nts.fasta", i = ["01", "02", "09", "10"])
-    input:
-        expand("assemblies/combined/{i}.fasta", i = ["01", "02", "09", "10"])
-    log: "logs/06ab01g-reformat_fna.log"
-    conda: "pixi_genome/default.yml"
-    script: "code/06ab01g-reformat_fna.py"
-
-##Check for inversions
-rule Phase_Finder:
-    output:
-        per_sample=expand("results/PhaseFinder/{i}_80nts.tab", i = ["01", "02", "09", "10"]),
-        general="results/PhaseFinder/H3B1-04J_genomic.tab"
-    input:
-        expand("assemblies/combined/{i}_80nts.fasta", i = ["01", "02", "09", "10"]),
-        os.path.expanduser("~") + "/Akunkeei_files/fna/H3B1-04J_genomic.fna"
-    log: "logs/07ab02g-Phase_finder.log"
-    conda: "pixi_phase_finder/default.yml"
-    shell:
-        """
-        > {log}
-        bash code/07ab02g-PhaseFinder.sh {output.general} {input} >> {log} 2>> {log}
-        """
 
 rule blast_comparison:
     output:
