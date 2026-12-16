@@ -20,9 +20,7 @@ Pipeline to process the sequencing reads and assemblies of colonies 01-02 (mucoi
 
 ### Pipeline information
 
-![Rulegraph of the genome_resequencing pipelines](genome_resequencing/rulegraph.pdf)
-
-The pipeline consists of the following scripts:
+The pipeline is summarized by a [rulegraph](genome_resequencing/rulegraph.pdf), and consists of the following scripts:
 
 <details>
   <summary><h3>genome_resequencing</h3></summary>
@@ -35,14 +33,18 @@ The pipeline consists of the following scripts:
   - 01d-reads2bam.sh:
      - Function: Align the reads back to the reference genome of H3B1-04J.
      - Depends on: Availability of subreads and of the reference genome.
-     - Workspace: pixi_genome
-     - Environment: genome-analysis
+     - Pixi workspace: pixi_genome
+     - Pixi environment: genome-analysis
+     - Conda environment: pixi_genome/genome_analysis.yml
+     - Snakemake rule: align2ref
    
   - 02d-samtools_depth.py:
      - Function: Plot the sequencing depth along the reference genome.
      - Depends on: Script 01d.
-     - Workspace: pixi_genome
-     - Environment: genome-analysis
+     - Pixi workspace: pixi_genome
+     - Pixi environment: genome-analysis
+     - Conda environment: pixi_genome/genome_analysis.yml
+     - Snakemake rule: plot_depth
 
 </details>
 
@@ -52,32 +54,42 @@ The pipeline consists of the following scripts:
   - 01c-run_CCS.sh:
      - Function: Run a circular consensus (CCS) on the raw sequencing subreads (BAM format).
      - Depends on: Availability of subreads.
-     - Workspace: pixi_genome
-     - Environment: genome-analysis
+     - Pixi workspace: pixi_genome
+     - Pixi environment: genome-analysis
+     - Conda environment: pixi_genome/genome_analysis.yml
+     - Snakemake rule: run_CCS
    
   - 02c-run_Lima.sh:
      - Function: Demultiplex the CCS reads.
      - Depends on: Script 01c.
-     - Workspace: pixi_genome
-     - Environment: genome-analysis
+     - Pixi workspace: pixi_genome
+     - Pixi environment: genome-analysis
+     - Conda environment: pixi_genome/genome_analysis.yml
+     - Snakemake rule: demux
    
   - 03c-read_QC.py:
      - Function: Run Fastplong on the PacBio reads.
      - Depends on: Scripts 01c-02c.
-     - Workspace: pixi_genome
-     - Environment: genome-analysis
+     - Pixi workspace: pixi_genome
+     - Pixi environment: genome-analysis
+     - Conda environment: pixi_genome/genome_analysis.yml
+     - Snakemake rule: DNA_QC_CCS
    
   - 01a04c-Flye_assembly.sh:
      - Function: Perform a Flye assembly on the CCS reads.
      - Depends on: Scripts 01c-03c<sup>*</sup> (though 03c is only a QC step, not required for any other step to run).
-     - Workspace: pixi_assembly
-     - Environment: default
+     - Pixi workspace: pixi_assembly
+     - Pixi environment: default
+     - Conda environment: pixi_assembly/default.yml
+     - Snakemake rule: Flye_CCS
    
   - 02a05c-filter_contigs.py:
      - Function: Filter out contigs with low coverage, which are unlikely to be true genomic elements.
      - Depends on: Scripts 01c-03c<sup>*</sup>, 01a04c.
-     - Workspace: pixi_genome
-     - Environment: default
+     - Pixi workspace: pixi_genome
+     - Pixi environment: default
+     - Conda environment: pixi_genome/default.yml
+     - Snakemake rule: filter_CCS_contigs
    
   <sup>*</sup>Note that script 03c is a quality control step, which means that all the other steps can run without it.
 </details>
@@ -88,26 +100,34 @@ The pipeline consists of the following scripts:
   - 01a04c-Flye_assembly.sh:
      - Function: Perform a Flye assembly directly on the subreads.
      - Depends on: Availability of the subreads.
-     - Workspace: pixi_assembly
-     - Environment: default
+     - Pixi workspace: pixi_genome
+     - Pixi environment: default
+     - Conda environment: pixi_genome/default.yml
+     - Snakemake rule: run_Flye_subread
    
   - 02a05c-filter_contigs.py:
      - Function: Filter out contigs with low coverage, which are unlikely to be true genomic elements.
      - Depends on: Script 01a04c.
-     - Workspace: pixi_genome
-     - Environment: default
+     - Pixi workspace: pixi_genome
+     - Pixi environment: default
+     - Conda environment: pixi_genome/default.yml
+     - Snakemake rule: filter_subread_contigs
    
   - 03ab-circularize.sh:
     - Function: Set the origin of replication to the dnaA gene, according to previous studies (Tamarit et al., [2015](https://doi.org/10.1093/gbe/evv079))
     - Depends on: Scripts 01a04c, 02a05c.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: fix_ori
 
 - 04ab-pgvmauve.py:
     - Function: Comparison of the genomes between isolates and with a reference.
     - Depends on: Scripts 01a04c, 02a05c, 03ab.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: pgv_mauve
 
 </details>
 
@@ -116,21 +136,27 @@ The pipeline consists of the following scripts:
   
   - 02b-reverse_complement.py:
      - Function: Reverse the strand of the genome of isolate 10.
-     - Depends on: Availability of the HGAP3 assemblies from NGI.
-     - Workspace: pixi_genome
-     - Environment: default
+     - Depends on: Snakemake rule 01b.
+     - Pixi workspace: pixi_genome
+     - Pixi environment: default
+     - Conda environment: pixi_genome/default.yml
+     - Snakemake rule: reverse_file
    
   - 03ab-circularize.sh:
     - Function: Set the origin of replication to the dnaA gene, according to previous studies (Tamarit et al., [2015](https://doi.org/10.1093/gbe/evv079))
     - Depends on: Script 02b.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: fix_ori_seq
    
   - 04ab-pgvmauve.py:
     - Function: Comparison of the genomes between isolates and with a reference.
     - Depends on: Scripts 01a04c, 02a05c, 03ab.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: pgv_mauve_seq
 
 </details>
 
@@ -142,8 +168,10 @@ The pipeline consists of the following scripts:
   - 05ab-combine_assemblies.py:
     - Function: Use the chromosome assemblies from HGAP (NGI) and the plasmid assemblies from Flye.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines).
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: combine_assemblies
    
   <details>
   <summary><h5>Blast comparison</h5></summary>
@@ -153,8 +181,10 @@ The pipeline consists of the following scripts:
   - 06ab01h-compare_assemblies.py:
     - Function: Run BLASTN to compare the combined assemblies to each other.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: blast_comparison
 
   </details>
 
@@ -166,26 +196,34 @@ The pipeline consists of the following scripts:
   - 01e-modify_gff.py:
     - Function: Modify the NCBI IDs of the CDS in the GFF file so that it can be used with emapper2gbk.
     - Depends on: Availability of the GFF file.
-    - Workspace: pixi_genome
-    - Environment: default
+    - Pixi workspace: pixi_genome
+    - Pixi environment: default
+    - Conda environment: pixi_genome/default.yml
+    - Snakemake rule: modify_gﬀ
 
   - 06ab01ef-prokka.sh:
     - Function: Annotate the genome assemblies with Prokka.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: prokka_annot
  
   - 07ab02e-emapper2gbk.sh:
     - Function: Use emapper2gbk to incorporate eggNOG-mapper annotations into the GenBank file.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef, eggNOG-mapper annotations.
-    - Workspace: pixi_genome
-    - Environment: annotations
+    - Pixi workspace: pixi_genome
+    - Pixi environment: annotations
+    - Conda environment: pixi_genome/annotations.yml
+    - Snakemake rule: emapper2gbk
 
   - 08ab03e-add_loctags_gbk.py:
     - Function: Add the locus tags to the new GenBank file.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef, eggNOG-mapper annotations, 07ab02e.
-    - Workspace: pixi_genome
-    - Environment: default
+    - Pixi workspace: pixi_genome
+    - Pixi environment: default
+    - Conda environment: pixi_genome/default.yml
+    - Snakemake rule: update_ref_gbk
 
   </details>
 
@@ -197,20 +235,26 @@ The pipeline consists of the following scripts:
   - 06ab01ef-prokka.sh:
     - Function: Annotate the genome assemblies with Prokka.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: prokka_annot
    
   - 07ab02f-blast_prokka.py:
     - Function: Use BLASTN to compare the Prokka annotations to the reference genome.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 06ab01ef.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: all_blast
    
   - 08ab03f-parse_blast.py:
     - Function: Based on the BLASTN results, identify the mutated genes between assemblies.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 06ab01ef, 07ab02f.
-    - Workspace: pixi_genome
-    - Environment: genome-analysis
+    - Pixi workspace: pixi_genome
+    - Pixi environment: genome-analysis
+    - Conda environment: pixi_genome/genome_analysis.yml
+    - Snakemake rule: get_diﬀerences
 
   </details>
    
