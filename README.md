@@ -8,6 +8,15 @@ The code is organized into different folders, each corresponding to a series of 
 ## Genome re-sequencing
 
 Pipeline to process the sequencing reads and assemblies of colonies 01-02 (mucoid) and 09-10 (aggregating) of strain H3B1-04J.
+
+### Sample Info
+| Name	| UGC_ID	| Barcode	| Comments |
+|-------|---------|---------|----------|
+| H3B1-04J-01	| ps_405_001	| bc1002	| Isolate 01 (Mucoid) |
+| H3B1-04J-02	| ps_405_002	| bc1003	| Isolate 02 (Mucoid) |
+| H3B1-04J-03	| ps_405_003	| bc1008	| Isolate 09 (Inhibitor) |
+| H3B1-04J-04	| ps_405_004	| bc1010	| Isolate 10 (Inhibitor) |
+
 The pipeline consists of the following scripts:
 
 <details>
