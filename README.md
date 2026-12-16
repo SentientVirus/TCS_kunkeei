@@ -95,12 +95,65 @@ The pipeline consists of the following scripts:
     - Workspace: pixi_genome
     - Environment: genome-analysis
    
-- 04ab-pgvmauve.py:
+  - 04ab-pgvmauve.py:
     - Function: Comparison of the genomes between isolates and with a reference.
     - Depends on: Scripts 01a04c, 02a05c, 03ab.
     - Workspace: pixi_genome
     - Environment: genome-analysis
 
+</details>
+
+<details>
+  <summary><h4>Combined assemblies</h4></summary>
+
+  Pipeline using the combined assemblies. After the first script, the pipeline branches again into several analyses.
+  
+  - 05ab-combine_assemblies.py:
+    - Function: Use the chromosome assemblies from HGAP (NGI) and the plasmid assemblies from Flye.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines).
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+   
+  <details>
+  <summary><h5>Blast comparison</h5></summary>
+
+  - 06ab01h-compare_assemblies.py:
+    - Function: Run BLASTN to compare the combined assemblies to each other.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+
+  </details>
+
+  <details>
+  <summary><h5>Annotations</h5></summary>
+
+  - 01e-modify_gff.py:
+    - Function: Modify the NCBI IDs of the CDS in the GFF file so that it can be used with emapper2gbk.
+    - Depends on: Availability of the GFF file.
+    - Workspace: pixi_genome
+    - Environment: default
+
+  - 06ab01ef-prokka.sh:
+    - Function: Annotate the genome assemblies with Prokka.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+ 
+  - 07ab02e-emapper2gbk.sh:
+    - Function: Use emapper2gbk to incorporate eggNOG-mapper annotations into the GenBank file.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef.
+    - Workspace: pixi_genome
+    - Environment: annotations
+
+  - 08ab03e-add_loctags_gbk.py:
+    - Function: Add the locus tags to the new GenBank file.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef, 07ab02e.
+    - Workspace: pixi_genome
+    - Environment: default
+
+  </details>
+   
 </details>
 </details>
 
