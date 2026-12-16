@@ -117,6 +117,8 @@ The pipeline consists of the following scripts:
   <details>
   <summary><h5>Blast comparison</h5></summary>
 
+  The aim of this pipeline is to compare the assemblies to each other through BLASTN to identify mutations at the sequence level.
+
   - 06ab01h-compare_assemblies.py:
     - Function: Run BLASTN to compare the combined assemblies to each other.
     - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab.
@@ -127,6 +129,8 @@ The pipeline consists of the following scripts:
 
   <details>
   <summary><h5>Annotations</h5></summary>
+
+  The aim of this pipeline is to annotate the new assemblies and enhance the annotations with eggNOG-mapper.
 
   - 01e-modify_gff.py:
     - Function: Modify the NCBI IDs of the CDS in the GFF file so that it can be used with emapper2gbk.
@@ -142,15 +146,45 @@ The pipeline consists of the following scripts:
  
   - 07ab02e-emapper2gbk.sh:
     - Function: Use emapper2gbk to incorporate eggNOG-mapper annotations into the GenBank file.
-    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef, eggNOG-mapper annotations.
     - Workspace: pixi_genome
     - Environment: annotations
 
   - 08ab03e-add_loctags_gbk.py:
     - Function: Add the locus tags to the new GenBank file.
-    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef, 07ab02e.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 01e, 06ab01ef, eggNOG-mapper annotations, 07ab02e.
     - Workspace: pixi_genome
     - Environment: default
+
+  </details>
+
+  <details>
+  <summary><h5>Annotation BLAST</h5></summary>
+
+  The aim of this pipeline is to use BLASTN to compare all the annotated CDS in the new assemblies to the reference assembly.
+
+  - 06ab01ef-prokka.sh:
+    - Function: Annotate the genome assemblies with Prokka.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+   
+  - 07ab02f-blast_prokka.py:
+    - Function: Use BLASTN to compare the Prokka annotations to the reference genome.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 06ab01ef.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+   
+  - 08ab03f-parse_blast.py:
+    - Function: Based on the BLASTN results, identify the mutated genes between assemblies.
+    - Depends on: Scripts 01a04c, 02a05c, 02b, 03ab (both the NGI and the Flye pipelines), 05ab, 06ab01ef, 07ab02f.
+    - Workspace: pixi_genome
+    - Environment: genome-analysis
+
+  </details>
+
+  <details>
+  <summary><h5>PhaseFinder</h5></summary>
 
   </details>
    
