@@ -20,13 +20,13 @@ The pipeline consists of the following scripts:
   
   - 01d-reads2bam.sh:
      - Function: Align the reads back to the reference genome of H3B1-04J.
-     - Depends on: Availability of subreads.
+     - Depends on: Availability of subreads and of the reference genome.
      - Workspace: pixi_genome
      - Environment: genome-analysis
    
   - 02d-samtools_depth.py:
      - Function: Plot the sequencing depth along the reference genome.
-     - Depends on: Script 01c.
+     - Depends on: Script 01d.
      - Workspace: pixi_genome
      - Environment: genome-analysis
 
