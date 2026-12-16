@@ -1,2 +1,3 @@
 # TCS_kunkeei
-Repository containing all the code for the manuscript "A Two-Component Signal Transduction System for Aggregation and Bacteriocin Production in <i>Apilactobacillus kunkeei</i>
+
+Repository containing all the code for the manuscript "A two-component signal transduction system regulates the expression of adhesins and bacteriocins in _Apilactobacillus kunkeei_"
