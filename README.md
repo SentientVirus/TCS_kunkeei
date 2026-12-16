@@ -290,22 +290,22 @@ In this pipeline, all the scripts are run in the same environment:
     - Depends on: Script 01 (to select the accessions).
     - Snakemake rule: get_faa
 
-   - 03-align_seqs.py:
+  - 03-align_seqs.py:
     - Function: Align all the homolog sequences with MAFFT L-INS-i.
     - Depends on: Scripts 01-02
     - Snakemake rule: align_seqs
 
-   - 04-run_iqtree.py:
+  - 04-run_iqtree.py:
     - Function: Run IQtree of the alignments to create phylogenetic trees.
     - Depends on: Scripts 01-03
     - Snakemake rule: run_IQtree
 
-   - 05-ete4_plot.py:
+  - 05-ete4_plot.py:
     - Function: Plot the phylogenetic trees with ete4, adding information on the percentage of identity between genes.
     - Depends on: Two files from BLAST, one with alignment hits and another from hit descriptions.
     - Snakemake rule: gparse_blastp
 
-   - aln_ident.py:
+  - aln_ident.py:
     - Function: Script to calculate the percentages of identity between the response regulator and its homologs and the transcription factor and its homologs.
     - Depends on: Selection of reference homologs.
     - Snakemake rule: None, the script is independent from the pipeline.
