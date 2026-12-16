@@ -182,11 +182,6 @@ The pipeline consists of the following scripts:
     - Environment: genome-analysis
 
   </details>
-
-  <details>
-  <summary><h5>PhaseFinder</h5></summary>
-
-  </details>
    
 </details>
 </details>
