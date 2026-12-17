@@ -1,8 +1,8 @@
 #!/bin/bash
-############################################
-###  Script to index genome with hisat2  ###
-###        (Samtools environment)        ###
-############################################
+#########################################
+###  Script to index genome with BWA  ###
+###      (Samtools environment)       ###
+#########################################
 
 # Read variables from Snakemake
 index_file=$1
