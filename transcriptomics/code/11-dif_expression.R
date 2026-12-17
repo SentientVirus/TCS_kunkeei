@@ -98,21 +98,6 @@ for (value2 in c(new_annot$OX335197$product, new_annot$OX335198$product)){ #Loop
   products <- c(products, value2) #Append them to the list of products
 }
 
-# Annotations to replace manually
-#to_replace <- c("H3B104J_00510", "H3B104J_00520", "H3B104J_01020",
-#                "H3B104J_12990", "H3B104J_13000", "H3B104J_13010",
-#                "H3B104J_13020", "H3B104J_13060", "H3B104J_13070",
-#                "H3B104J_13080", "H3B104J_13090", "H3B104J_13100",
-#                "H3B104J_13110", "H3B104J_13120", "H3B104J_13130",
-#                "H3B104J_13140", "H3B104J_13150", "H3B104J_13160",
-#                "H3B104J_13170", "H3B104J_14310", "H3B104J_PKUN00040",
-#                "H3B104J_PKUN00110")
-#replacement <- c("adhesin_510", "GT2_520", "adhesin_1020", "GS", "BrS_13000",
-#                 "BrS_13010", "GS-BrS", "wzx", "MFS_13070", "wzy", 
-#                 "GT14_13090", "GT14_13100", "GT2_13110", "GT1_13120", "epsE", 
-#                 "epsD", "epsC", "epsB", "epsA", "adhesin_14310", 
-#                 "kukA", "nisB")
-
 #=============================================================================#
 # 3. Read counts and create metadata                                          #
 #=============================================================================#
