@@ -452,6 +452,8 @@ Only the steps before running Perseus are included in the Snakemake pipeline, si
 <details>
   <summary><h3>Pipeline: proteomics</h3></summary>
 
+  The pipeline consists of the following scripts:
+
   <details>
   <summary><h4>Before running Perseus</h4></summary>
 
@@ -499,9 +501,28 @@ Only the steps before running Perseus are included in the Snakemake pipeline, si
 
   </details>
 
+  <details>
+  <summary><h4>After running Perseus</h4></summary>
+
+  Running Perseus can be considered as step ```03a``` of this part of the pipeline. Note that these scripts are not included in the Snakemake pipeline.
+
+   - 04a-parse_Perseus.py:
+    - Function: Parse the differential expression proteomics results from Perseus.
+    - Depends on: Scripts 01-02, step 03a (Perseus).
+    - Pixi workspace: pixi_proteome
+    - Pixi environment: default
+    - Conda environment: pixi_proteome/default.yml
+   
+  - 05a-volcano_proteomics.R:
+    - Function: Create Volcano plots of the Perseus results
+    - Depends on: Scripts 01-02, step 03a, script 04a.
+    - Pixi workspace: pixi_proteome
+    - Pixi environment: DEP
+    - Conda environment: pixi_proteome/dep.yml
+
+  </details>
+
 </details>
-
-
 
 ## Analysis of adhesins and of the two component system (TCS)
 
