@@ -301,6 +301,38 @@ fMRS-S = MRS medium with 0.5% and 5% sucrose
     - Pixi environment: rnaseq
     - Conda environment: pixi_transcript/rnaseq.yml
     - Snakemake rule: RNA_read_QC_pre_trimming
+   
+  - 02-read_trimming.sh:
+    - Function: Trim the reads based on the results from the quality control.
+    - Depends on: Script 02-read_QC.sh (only to decide which parameters to use), availability of RNA-seq reads.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: trim_reads
+
+  - 02-read_QC.sh:
+    - Function: Read quality control post-trimming with FastQC and MultiQC.
+    - Depends on: Script 02-read_trimming.py
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: RNA_read_QC_post_trimming
+
+  - 03-read_alignment.sh:
+    - Function: Align the reads to the reference genome with BWA.
+    - Depends on: Scripts 01-02.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: align2fna
+   
+  - 04-coverage.py:
+    - Function: Calculate and plot coverage per position using the read alignment from the previous step.
+    - Depends on: Scripts 01-03.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: plot_coverage
 
 </details>
 
