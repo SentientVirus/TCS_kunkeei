@@ -263,7 +263,7 @@ The pipeline is summarized by a [rulegraph](genome_resequencing/rulegraph.pdf), 
 
 ## Transcriptomics
 
-Pipeline to carry out the differential gene expression analysis, excluding genes for ribosomal RNAs.
+Pipeline to carry out the differential gene expression analysis, excluding genes for ribosomal RNAs. Gene expression was assessed between mucoid and aggregating clones and with and without sucrose, always in the stationary phase.
 
 ### Input data
 
@@ -427,6 +427,24 @@ The pipeline is summarized by a [rulegraph](transcriptomics/rulegraph.pdf), and 
 </details>
 
 ## Proteomics
+
+Pipeline to perform a proteomics differential expression analysis of the extracellular proteins in mucoid (isolate 01) and aggregating (isolate 02) colonies, with and without sucrose and both in the exponential and stationary phases.
+
+### Input data
+
+| Isolate	| Medium	| Growth phase | Dextranase | Replicates	|
+|-------|---------|---------|--------|--------|
+| H3B1-04J-01	| fMRS	| Log	| N | 3 |
+| H3B1-04J-01	| fMRS	| Stat	| N | 3 |
+| H3B1-04J-01	| fMRS	| Stat	| Y | 3 |
+| H3B1-04J-01	| fMRS-S	| Log	| N | 1<sup>*</sup> |
+| H3B1-04J-01	| fMRS-S	| Stat	| Y | 3 |
+| H3B1-04J-09	| fMRS	| Log	| N | 3 |
+| H3B1-04J-09	| fMRS	| Stat	| N | 3 |
+| H3B1-04J-09	| fMRS-S	| Log	| N | 3 |
+| H3B1-04J-09	| fMRS-S	| Stat	| N | 3 |
+
+<sup>*</sup>Two replicates failed due to the slime in the samples.
 
 ## Analysis of adhesins and of the two component system (TCS)
 
