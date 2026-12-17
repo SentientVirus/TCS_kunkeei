@@ -35,33 +35,6 @@ logging.basicConfig(filename = log, level = logging.INFO,
                     datefmt = '%Y-%m-%d %H:%M:%S')
 
 # =============================================================================
-# 0. Define functions
-# =============================================================================
-
-# def add_loctags(df, rep_dict):
-#     """Function to add a column with locus tags to a pre-existing dataframe
-#     Inputs: 
-#         - df: The input dataframe.
-#         - rep_dict: Dictionary with locus tags."""
-        
-#     df['Majority locus tags'] = df.loc[:, 'Majority protein IDs'] #Same as above
-    
-#     for index, row in df.iterrows(): #Loop through the indexed rows of the dataframe
-        
-#         for prot in replace_dict.keys(): #Loop through proteins in the dictionary
-#             rep = df.loc[index, 'Majority locus tags'] #Save the column to be modified
-#             if prot in rep: #If the protein ID is in the column
-#                 df.loc[index, 'Majority locus tags'] = rep.replace(prot, replace_dict[prot]) #Replace it with the locus tag
-        
-#     cols = list(df) #Get a list of the dataframe columns
-    
-#     cols.insert(0, cols.pop(cols.index('Majority locus tags'))) #Insert the locus tag column in the beginning
-    
-#     df = df.loc[:, cols] #Apply changes to the dataframe
-    
-#     return df #Return the modified dataframe
-
-# =============================================================================
 # 1. Define paths to inputs and outputs
 # =============================================================================
 
