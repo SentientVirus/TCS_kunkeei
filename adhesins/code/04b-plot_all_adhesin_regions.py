@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Created on Tue Nay 12, based on script from Mon Sep  4 10:28:42 2023
+Created on Tue May 12, based on script from Mon Sep  4 10:28:42 2023
 
 This is the code to generate a Blast comparison plot in PygenomeViz focusing
 on the regions where the most differentially expressed adhesins are located.
