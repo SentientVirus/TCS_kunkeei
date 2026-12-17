@@ -293,6 +293,14 @@ fMRS-S = MRS medium with 0.5% and 5% sucrose
     - Pixi environment: rnaseq
     - Conda environment: pixi_transcript/rnaseq.yml
     - Snakemake rule: index_genome
+   
+  - 02-read_QC.sh:
+    - Function: Read quality control pre-trimming with FastQC and MultiQC.
+    - Depends on: Availability of RNA-seq reads.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: RNA_read_QC_pre_trimming
 
 </details>
 
