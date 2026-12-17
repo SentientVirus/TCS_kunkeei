@@ -325,14 +325,27 @@ fMRS-S = MRS medium with 0.5% and 5% sucrose
     - Pixi environment: rnaseq
     - Conda environment: pixi_transcript/rnaseq.yml
     - Snakemake rule: align2fna
-   
+
+  <details>
+  <summary><h4>Coverage checks</h4></summary>
+    
   - 04-coverage.py:
-    - Function: Calculate and plot coverage per position using the read alignment from the previous step.
+    - Function: Calculate and plot coverage per position using the read alignment (BAM) from the previous step.
     - Depends on: Scripts 01-03.
     - Pixi workspace: pixi_transcript
     - Pixi environment: rnaseq
     - Conda environment: pixi_transcript/rnaseq.yml
     - Snakemake rule: plot_coverage
+   
+  - 05-picard.sh:
+    - Function: Run Picard Tools on the BAM files to get statistics.
+    - Depends on: Scripts 01-03.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: picard_tools
+
+  </details>
 
 </details>
 
