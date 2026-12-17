@@ -9,7 +9,7 @@ The code is organized into different folders, each corresponding to a series of 
 
 Pipeline to process the sequencing reads and assemblies of colonies 01-02 (mucoid) and 09-10 (aggregating) of strain H3B1-04J.
 
-### Sample information
+### Input data
 
 | Name	| UGC_ID	| Barcode	| Comments |
 |-------|---------|---------|----------|
@@ -263,6 +263,39 @@ The pipeline is summarized by a [rulegraph](genome_resequencing/rulegraph.pdf), 
 
 ## Transcriptomics
 
+Pipeline to carry out the differential gene expression analysis, excluding genes for ribosomal RNAs.
+
+### Input data
+
+| Isolate	| Medium	| Replicates	|
+|-------|---------|---------|
+| H3B1-04J-01	| fMRS	| 5	|
+| H3B1-04J-01	| fMRS-S	| 5	|
+| H3B1-04J-02	| fMRS	| 5	|
+| H3B1-04J-02	| fMRS-S	| 5	|
+| H3B1-04J-09	| fMRS	| 5	|
+| H3B1-04J-09	| fMRS-S	| 5	|
+| H3B1-04J-10	| fMRS	| 5	|
+| H3B1-04J-10	| fMRS-S	| 5	|
+
+fMRS = MRS medium with 0.5% fructose
+fMRS-S = MRS medium with 0.5% and 5% sucrose
+
+### Pipeline information
+
+<details>
+  <summary><h3>Pipeline: transcriptomics</h3></summary>
+
+  - 01-index_genome.sh:
+    - Function: Indexing the reference genome of strain H3B1-04J with BWA.
+    - Depends on: Availability of reference genome.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: index_genome
+
+</details>
+
 ## Proteomics
 
 ## Analysis of adhesins and of the two component system (TCS)
@@ -270,6 +303,8 @@ The pipeline is summarized by a [rulegraph](genome_resequencing/rulegraph.pdf), 
 ## Homolog searches
 
 Pipeline to search for homologs of the response regulator that is mutated in mucoid phenotypes, and of the histidine kinase that is likely part of the same two-component system. The pipeline is summarized in a [rulegraph](blast_searches/rulegraph.pdf).
+
+### Pipeline information
 
 In this pipeline, all the scripts are run in the same environment:
 
