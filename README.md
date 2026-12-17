@@ -3,7 +3,7 @@
 
 Repository containing all the code for the paper "A two-component signal transduction system regulates the expression of adhesins and bacteriocins in _Apilactobacillus kunkeei_".
 
-The code is organized into different folders, each corresponding to a series of analysis in the project:
+The code is organized into different folders, each corresponding to a series of analysis in the project. All the pipelines include a ```Snakefile``` where the inputs and outputs for each step are defined, a ```build_DAG.sh``` scripts to generate a directed acyclic graph (DAG) displaying how the different steps are connected.
 
 ## Genome re-sequencing
 
@@ -388,6 +388,38 @@ The pipeline is summarized by a [rulegraph](transcriptomics/rulegraph.pdf), and 
     - Pixi environment: default
     - Conda environment: pixi_transcript/default.yml
     - Snakemake rule: parse_counts
+   
+  - 10-saturation_analysis.R:
+    - Function: Run a saturation analysis to check that the sequencing depth is sufficient to detect all the expressed genes.
+    - Depends on: Scripts 01-03, 06-09.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: renv
+    - Conda environment: pixi_transcript/renv.yml
+    - Snakemake rule: saturation
+   
+  - 11-dif_expression.R:
+    - Function: Run a differential expression analysis with DESeq2.
+    - Depends on: Scripts 01-03, 06-09.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: renv
+    - Conda environment: pixi_transcript/renv.yml
+    - Snakemake rule: differential_expression
+   
+  - 12-modify_annot.py:
+    - Function: Add the refined annotations from the ```genome_resequencing``` pipeline.
+    - Depends on: Scripts 01-03, 06-09, 11.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: default
+    - Conda environment: pixi_transcript/default.yml
+    - Snakemake rule: add_improved_annotations
+
+  - 13-volcano_plots.R:
+    - Function: Generate Volcano plots from the differential expression results.
+    - Depends on: Scripts 01-03, 06-09, 11-12.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: renv
+    - Conda environment: pixi_transcript/renv.yml
+    - Snakemake rule: volcano_plots
 
 </details>
 
