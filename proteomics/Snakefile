@@ -20,7 +20,6 @@ comparisons_DE = ["aggF_log_vs_aggS_log", "aggF_stat_vs_aggS_stat", "aggS_log_vs
 rule all:
     input:
         "results/TMH_predictions/TMH.tab",
-        plots = expand("plots/{comparison}.png", comparison = comparisons_DE)
 
 ##Rule to parse the MS results
 rule parse_MS:
