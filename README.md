@@ -283,6 +283,8 @@ fMRS-S = MRS medium with 0.5% and 5% sucrose
 
 ### Pipeline information
 
+The pipeline is summarized by a [rulegraph](transcriptomics/rulegraph.pdf), and consists of the following scripts:
+
 <details>
   <summary><h3>Pipeline: transcriptomics</h3></summary>
 
@@ -346,6 +348,46 @@ fMRS-S = MRS medium with 0.5% and 5% sucrose
     - Snakemake rule: picard_tools
 
   </details>
+
+  - 06-read_counts.sh:
+    - Function: Count the reads that map to every gene.
+    - Depends on: Scripts 01-03.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: rnaseq
+    - Conda environment: pixi_transcript/rnaseq.yml
+    - Snakemake rule: count_genes
+   
+  - 06.1-read_count_stats.py:
+    - Function: Retrieve the read count statistics.
+    - Depends on: Scripts 01-03, 06.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: default
+    - Conda environment: pixi_transcript/default.yml
+    - Snakemake rule: count_stats
+   
+  - 07-calculate_TPM.py:
+    - Function: Calculate the transcripts per million (TPM) mapping to each gene.
+    - Depends on: Scripts 01-03, 06.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: default
+    - Conda environment: pixi_transcript/default.yml
+    - Snakemake rule: get_TPM_formula
+   
+  - 08-prefilter_counts.py:
+    - Function: Filter out the counts of non-coding RNAs.
+    - Depends on: Scripts 01-03, 06.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: default
+    - Conda environment: pixi_transcript/default.yml
+    - Snakemake rule: filter_counts
+   
+  - 09-filter_counts.py:
+    - Function: Parse counts and remove genes with low counts based on TPM.
+    - Depends on: Scripts 01-03, 06-08.
+    - Pixi workspace: pixi_transcript
+    - Pixi environment: default
+    - Conda environment: pixi_transcript/default.yml
+    - Snakemake rule: parse_counts
 
 </details>
 
