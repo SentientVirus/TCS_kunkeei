@@ -1,7 +1,7 @@
 #!/bin/bash
 ##############################
 ###       RUN Phobius      ###
-###    (python_env.yml)    ###
+### (default environment)  ###
 ##############################
 infile=$1 #Input file with all protein sequences in strain H3B1-04J in FASTA format
 outfile=$2 #Path to output file

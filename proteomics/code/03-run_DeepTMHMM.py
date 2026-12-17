@@ -5,9 +5,9 @@ Created on Fri Sep 20 13:33:52 2024
 
 Script to run DeepTMHMM.
 
-OBS! This script prompts an error message when run with Snakemake and the
---use-conda option. Please, install and activate the python_env.yml
-envrionment before running the script.
+OBS! This script may prompt an error message when run with Snakemake and the
+--use-conda option. Please, install and activate the default.yml
+environment before running the script.
 
 @author: Marina Mota-Merlo
 """
