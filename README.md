@@ -446,6 +446,63 @@ Pipeline to perform a proteomics differential expression analysis of the extrace
 
 <sup>*</sup>Two replicates failed due to the slime in the samples.
 
+### Pipeline information
+Only the steps before running Perseus are included in the Snakemake pipeline, since Perseus must be installed and run through its graphical interface. Scripts ```04a-parse_Perseus.py``` and ```05a-volcano_proteomics.R``` must be run after performing the differential expression analysis in Perseus.
+
+<details>
+  <summary><h3>Pipeline: proteomics</h3></summary>
+
+  <details>
+  <summary><h4>Before running Perseus</h4></summary>
+
+  This pipeline is summarized by a [rulegraph](proteomics/rulegraph.pdf).
+
+  - 01-parse_proteomics.py:
+    - Function: Convert Excel proteomics results to tabular files.
+    - Depends on: Excel file with all the proteomic results, including peptide LFQs.
+    - Pixi workspace: pixi_proteome
+    - Pixi environment: default
+    - Conda environment: pixi_proteome/default.yml
+    - Snakemake rule: parse_MS
+   
+  - 02-add_SP.py:
+    - Function: Add signal peptides predicted by SP (run online) to the parsed proteomics results.
+    - Depends on: Script 01.
+    - Pixi workspace: pixi_proteome
+    - Pixi environment: default
+    - Conda environment: pixi_proteome/default.yml
+    - Snakemake rule: add_SignalP
+   
+  - 03-run_DeepTMHMM.py:
+    - Function: Run DeepTMHMM to predict transmembrane helices.
+    - Depends on: FASTA file with all the proteins in the reference genome of strain H3B1-04J.
+    - Pixi workspace: pixi_proteome
+    - Pixi environment: default
+    - Conda environment: pixi_proteome/default.yml
+    - Snakemake rule: DeepTMHMM
+   
+  - 03-run_Phobius.sh:
+    - Function: Run Phobius to predict transmembrane helices.
+    - Depends on: FASTA file with all the proteins in the reference genome of strain H3B1-04J.
+    - Pixi workspace: pixi_proteome
+    - Pixi environment: default
+    - Conda environment: pixi_proteome/default.yml
+    - Snakemake rule: Phobius
+   
+  - 04-combine_TMH_predictions.py:
+    - Function: Add the transmembrane predictions supported by both methods to the parse file with signal peptide information.
+    - Depends on: Scripts 01-03.
+    - Pixi workspace: pixi_proteome
+    - Pixi environment: default
+    - Conda environment: pixi_proteome/default.yml
+    - Snakemake rule: Phobius
+
+  </details>
+
+</details>
+
+
+
 ## Analysis of adhesins and of the two component system (TCS)
 
 ## Homolog searches
