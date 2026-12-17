@@ -526,6 +526,71 @@ Only the steps before running Perseus are included in the Snakemake pipeline, si
 
 ## Analysis of adhesins and of the two component system (TCS)
 
+This pipeline recovers the sequences of the two-component system (response regulator and histidine kinase) and of the most differentially expressed secreted proteins from a representative set of _A. kunkeei_ genomes and builds phylogenetics trees and plots the regions of the genome where the genes are located. Intergenic regions are also retrieved and aligned to search for a possible promoter.
+
+### Pipeline information
+
+In this pipeline, all the scripts are run in the same environment:
+
+- Pixi workspace: pixi_adhesins
+- Pixi environment: default
+- Conda environment: pixi_adhesins/default.yml
+
+<details>
+  <summary><h3>Pipeline: adhesins</h3></summary>
+  
+  The main pipeline consists of the retrieval of protein sequences, sequence alignment and building of phylogenetic trees:
+
+  - 01-run_interpro.sh and 01-run_interpro_extra.sh:
+     - Function: Run InterProScan domain predictions on the proteins from the reference genomes.
+     - Depends on: FASTA file with all the proteins in the reference _A. kunkeei_ genomes. If all the files are located in the same folder, only one of the scripts is needed.
+   
+  - 02-modify_interpro_ids.py:
+    - Function: Add locus tags to the InterProScan outputs.
+    - Depends on: Scripts 01.
+
+  - 03-retrieve_all_adhesins.py:
+     - Function: Retrieve the locus tags and protein sequences of the proteins of interest in the reference genomes.
+     - Depends on: Scripts 01-02.
+   
+  - 04-align_sequences.sh:
+    - Function: Align the sequences of each protein type separately and create phylogenetic trees.
+    - Depends on: Scripts 01-03.
+
+  - 05-plot_tree.py:
+     - Function: Plot the phylogenetic trees created in the previous step.
+     - Depends on: Scripts 01-04.
+   
+  <details>
+  <summary><h4>TCS pipeline</h4></summary>
+   
+  - 03a-get_RR_HK.py:
+    - Function: Retrieve the protein sequences of the proteins from the TCS from all the reference genomes.
+    - Depends on: Scripts 01-02.
+   
+  - 04a-plot_RR_HK_trees.py:
+    - Function: Plot the phylogenetic trees of the proteins from the TCS
+    - Depends on: Scripts 01-02, 03a.
+
+  </details>
+
+  <details>
+  <summary><h4>Genomic and intergenic regions</h4></summary>
+   
+  - 04b-plot_all_adhesin_regions.py:
+    - Function: Run BLASTN to compare the genomes of all the reference strains, and plot the regions of the genome with the genes of interest, including differentially expressed genes and the TCS genes.
+    - Depends on: Genome FASTA files and GenBank files, selection of a conserved gene close to the location of the genes of interest to establish the position of the segment to be plotted (recommended to run after scripts 01-03, 03a).
+   
+  - 04c-get_intergenic.py:
+    - Function: Retrieve intergenic regions to search for shared promoters.
+    - Depends on: Availability of GenBank files, list of locus tags (recommended to run after scripts 01-03, 03a).
+
+  </details>
+  
+</details>
+
+
+
 ## Homolog searches
 
 Pipeline to search for homologs of the response regulator that is mutated in mucoid phenotypes, and of the histidine kinase that is likely part of the same two-component system. The pipeline is summarized in a [rulegraph](blast_searches/rulegraph.pdf).
