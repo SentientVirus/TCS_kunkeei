@@ -1,7 +1,7 @@
 #!/bin/bash
 ##################################
 ###          RUN BWA           ###
-###  (Samtools environment)    ###
+###    (rnaseq environment)    ###
 ##################################
 
 # Read inputs from Snakemake

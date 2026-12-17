@@ -1,7 +1,7 @@
 #!/bin/bash
 ##############################
 ###       RUN Skewer       ###
-### (Samtools environment) ###
+###  (rnaseq environment)  ###
 ##############################
 
 # Read variables from Snakemake

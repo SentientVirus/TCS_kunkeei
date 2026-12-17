@@ -1,7 +1,7 @@
 #!/bin/bash
 #########################################
 ###  Script to index genome with BWA  ###
-###      (Samtools environment)       ###
+###       (rnaseq environment)        ###
 #########################################
 
 # Read variables from Snakemake

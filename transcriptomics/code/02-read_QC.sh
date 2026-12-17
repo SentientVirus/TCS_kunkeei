@@ -1,7 +1,7 @@
 #!/bin/bash
 ##################################
 ###    RUN FastQC & MultiQC    ###
-###    (read_QC environment)   ###
+###    (rnaseq environment)    ###
 ##################################
 
 #Load inputs
