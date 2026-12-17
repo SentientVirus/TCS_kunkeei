@@ -282,6 +282,8 @@ Pipeline to carry out the differential gene expression analysis, excluding genes
 
 >fMRS-S = MRS medium with 0.5% and 5% sucrose
 
+Detailed sample metadata is available [here](transcriptomics/meta/metadata.VF-3336.csv).
+
 ### Pipeline information
 
 The pipeline is summarized by a [rulegraph](transcriptomics/rulegraph.pdf), and consists of the following scripts:
@@ -306,7 +308,7 @@ The pipeline is summarized by a [rulegraph](transcriptomics/rulegraph.pdf), and 
     - Snakemake rule: RNA_read_QC_pre_trimming
    
   - 02-read_trimming.sh:
-    - Function: Trim the reads based on the results from the quality control.
+    - Function: Trim the reads based on the results from the quality control. The file with adapter sequences can be found [here](transcriptomics/adapters/adapters.fasta).
     - Depends on: Script 02-read_QC.sh (only to decide which parameters to use), availability of RNA-seq reads.
     - Pixi workspace: pixi_transcript
     - Pixi environment: rnaseq
