@@ -278,8 +278,9 @@ Pipeline to carry out the differential gene expression analysis, excluding genes
 | H3B1-04J-10	| fMRS	| 5	|
 | H3B1-04J-10	| fMRS-S	| 5	|
 
-fMRS = MRS medium with 0.5% fructose
-fMRS-S = MRS medium with 0.5% and 5% sucrose
+>fMRS = MRS medium with 0.5% fructose
+
+>fMRS-S = MRS medium with 0.5% and 5% sucrose
 
 ### Pipeline information
 
