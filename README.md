@@ -1,5 +1,6 @@
 # A two-component signal transduction system regulates the expression of adhesins and bacteriocins in _Apilactobacillus kunkeei_
 
+[![DOI](https://zenodo.org/badge/25341913.svg)](https://doi.org/10.5281/zenodo.25341913)
 
 Repository containing all the code for the paper "A two-component signal transduction system regulates the expression of adhesins and bacteriocins in _Apilactobacillus kunkeei_".
 
