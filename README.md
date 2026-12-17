@@ -507,11 +507,11 @@ Only the steps before running Perseus are included in the Snakemake pipeline, si
   Running Perseus can be considered as step ```03a``` of this part of the pipeline. Note that these scripts are not included in the Snakemake pipeline.
 
    - 04a-parse_Perseus.py:
-    - Function: Parse the differential expression proteomics results from Perseus.
-    - Depends on: Scripts 01-02, step 03a (Perseus).
-    - Pixi workspace: pixi_proteome
-    - Pixi environment: default
-    - Conda environment: pixi_proteome/default.yml
+     - Function: Parse the differential expression proteomics results from Perseus.
+     - Depends on: Scripts 01-02, step 03a (Perseus).
+     - Pixi workspace: pixi_proteome
+     - Pixi environment: default
+     - Conda environment: pixi_proteome/default.yml
    
   - 05a-volcano_proteomics.R:
     - Function: Create Volcano plots of the Perseus results
