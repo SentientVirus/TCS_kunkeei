@@ -1,7 +1,7 @@
 #!/bin/bash
 ##############################
 ###    RUN Picard Tools    ###
-###    (alignment.yml)     ###
+###  (rnaseq environment)  ###
 ##############################
 
 # Read inputs from Snakemake
