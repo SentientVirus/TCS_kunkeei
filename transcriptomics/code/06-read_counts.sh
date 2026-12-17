@@ -1,7 +1,7 @@
 #!/bin/bash
 ##############################
 ###   RUN featureCounts    ###
-###    (alignment.yml)     ###
+###        (rnaseq)        ###
 ##############################
 
 # Read inputs from Snakemake
