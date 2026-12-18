@@ -4,7 +4,9 @@
 
 Repository containing all the code for the paper "A two-component signal transduction system regulates the expression of adhesins and bacteriocins in _Apilactobacillus kunkeei_".
 
-The code is organized into different folders, each corresponding to a series of analysis in the project. All the pipelines include a ```Snakefile``` where the inputs and outputs for each step are defined, a ```build_DAG.sh``` scripts to generate a directed acyclic graph (DAG) displaying how the different steps are connected.
+The code is organized into different folders, each corresponding to a series of analysis in the project. All the pipelines (except the  ```adhesins``` pipeline) include a ```Snakefile``` where the inputs and outputs for each step are defined, and a ```build_DAG.sh``` script to generate a directed acyclic graph (DAG) displaying how the different steps are connected. All the pipelines include Pixi and Anaconda environments, located in folders called ```pixi_<analysis name>```. The packages installed in the Pixi environments can be checked in the ```pixi.toml``` files, and the contents of the Anaconda environments can be checked in the corresponding ```.yml``` files. Note that the environments were created for Linux 64, and may not work properly in other operating systems.
+
+For instructions on the usage of [Pixi](https://pixi.prefix.dev/latest/), [Anaconda](https://www.anaconda.com) and [Snakemake](https://snakemake.readthedocs.io/en/stable/), please check the corresponding guides.
 
 ## Genome re-sequencing
 
